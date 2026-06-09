@@ -205,7 +205,7 @@
 
     const lengths = Array.from(sentences).map(s => {
       const len = s.textContent.trim().length;
-      return s.hasAttribute('data-index') ? len : len * 3;
+      return s.hasAttribute('data-index') ? len : len * 2;
     });
     const totalLen = lengths.reduce((a, b) => a + b, 0);
     const thresholds = [];
