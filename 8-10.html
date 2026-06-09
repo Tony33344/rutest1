@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тексты 8–10 — Русский язык</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f7f9fb;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 1rem;
+      color: #1a1a1a;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      max-width: 800px;
+      width: 100%;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1rem;
+      color: #8a8a8a;
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.3s;
+    }
+    .back-link:hover { color: #1a1a1a; }
+    h1 {
+      font-size: 1rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #8a8a8a;
+      margin-bottom: 1.5rem;
+    }
+    .subtitle-box {
+      font-size: 1.15rem;
+      line-height: 1.5;
+      margin: 1rem 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.1rem;
+    }
+    .sentence {
+      display: inline-block;
+      padding: 0.05rem 0.4rem;
+      border-radius: 6px;
+      transition: all 0.4s ease;
+      color: #b0b0b0;
+    }
+    .sentence.active {
+      color: #1a1a1a;
+      background: #e8f4ff;
+      transform: scale(1.03);
+    }
+    .audio-wrap { margin-top: 1.5rem; }
+    audio {
+      width: 100%;
+      outline: none;
+      border-radius: 12px;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 4px;
+      background: #e0e0e0;
+      border-radius: 2px;
+      margin-top: 1rem;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #1a1a1a;
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .speed-controls {
+      display: flex;
+      gap: 0.1rem;
+      align-items: center;
+    }
+    .speed-label {
+      font-size: 0.75rem;
+      color: #8a8a8a;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-right: 0.3rem;
+    }
+    .speed-btn {
+      background: #f0f0f0;
+      border: none;
+      color: #555;
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .speed-btn.active {
+      background: #7cb342;
+      color: #fff;
+    }
+    .speed-btn:hover:not(.active) {
+      background: #e0e0e0;
+    }
+    .next-link {
+      color: #8a8a8a;
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.3s;
+    }
+    .next-link:hover { color: #1a1a1a; }
+    @media (max-width: 600px) {
+      .card { padding: 1rem; border-radius: 14px; }
+      .subtitle-box { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="controls">
+      <a href="index.html" class="back-link">← Назад</a>
+      <div class="speed-controls">
+        <span class="speed-label">Скорость:</span>
+        <button class="speed-btn" data-speed="0.5">0.5×</button>
+        <button class="speed-btn" data-speed="0.67">0.67×</button>
+        <button class="speed-btn active" data-speed="0.7">0.7×</button>
+        <button class="speed-btn" data-speed="0.75">0.75×</button>
+        <button class="speed-btn" data-speed="0.8">0.8×</button>
+        <button class="speed-btn" data-speed="0.85">0.85×</button>
+        <button class="speed-btn" data-speed="1">1×</button>
+        <button class="speed-btn" data-speed="1.25">1.25×</button>
+        <button class="speed-btn" data-speed="1.5">1.5×</button>
+      </div>
+      <a href="index.html" class="next-link">На главную →</a>
+    </div>
+    <h1>Упражнение 8–10</h1>
+
+    <div class="audio-wrap">
+      <audio controls preload="metadata">
+        <source src="../projekt 2. audio branje/8. 9 .10 Vladislav - Engaging and Clear_pvc_sp100_s37_sb100_v3.mp3" type="audio/mpeg">
+        Ваш браузер не поддерживает аудио.
+      </audio>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="subtitle-box" id="subtitleBox">
+      <span class="sentence">8. Почему я учу русский язык</span>
+      <span class="sentence" data-index="0">Я хочу сказать, почему я учу русский язык.</span>
+      <span class="sentence" data-index="1">Это не случайно.</span>
+      <span class="sentence" data-index="2">Русский язык это очень важный язык в мире.</span>
+      <span class="sentence" data-index="3">На нём говорят миллионы людей не только в России, но и в других странах.</span>
+      <span class="sentence" data-index="4">Для моей специальности языки это очень важно.</span>
+      <span class="sentence" data-index="5">Я уже знаю английский язык.</span>
+      <span class="sentence" data-index="6">Я думаю, что русский язык это для меня новая возможность.</span>
+      <span class="sentence" data-index="7">Я тоже очень люблю русскую культуру, литературу, музыку и кино.</span>
+      <span class="sentence" data-index="8">Достоевский, Толстой, Чайковский…</span>
+      <span class="sentence" data-index="9">Это великие имена.</span>
+      <span class="sentence" data-index="10">Я хочу когда-нибудь читать их книги в оригинале.</span>
+      <span class="sentence" data-index="11">И, конечно, мне нравятся наши занятия.</span>
+      <span class="sentence" data-index="12">Преподаватели хорошие, студенты тоже хорошие.</span>
+      <span class="sentence" data-index="13">Атмосфера очень приятная.</span>
+      <span class="sentence" data-index="14">Русский алфавит новый для меня.</span>
+      <span class="sentence" data-index="15">Но я уже знаю много букв и слов.</span>
+      <span class="sentence">9. Мои планы на будущее</span>
+      <span class="sentence" data-index="16">Что я хочу делать в будущем?</span>
+      <span class="sentence" data-index="17">У меня есть несколько планов.</span>
+      <span class="sentence" data-index="18">Во-первых, я хочу закончить университет.</span>
+      <span class="sentence" data-index="19">Сейчас это самое важное.</span>
+      <span class="sentence" data-index="20">Я думаю, что международные отношения это очень интересная и важная работа.</span>
+      <span class="sentence" data-index="21">Во-вторых, я хочу больше работать в моей фирме.</span>
+      <span class="sentence" data-index="22">Мы хотим помогать людям и компаниям с ИТ-услугами.</span>
+      <span class="sentence" data-index="23">И, конечно, я хочу путешествовать.</span>
+      <span class="sentence" data-index="24">Моя самая большая мечта поехать в Россию.</span>
+      <span class="sentence" data-index="25">Я хочу увидеть Москву, Красную площадь и Кремль.</span>
+      <span class="sentence" data-index="26">Я хочу увидеть Санкт-Петербург, Эрмитаж и белые ночи.</span>
+      <span class="sentence" data-index="27">Я очень хочу хорошо говорить по-русски.</span>
+      <span class="sentence">10. Заключение</span>
+      <span class="sentence" data-index="28">Вот и всё, это была моя короткая презентация.</span>
+      <span class="sentence" data-index="29">Сейчас вы знаете немного больше обо мне, о моей семье, о моей работе, о моём спорте и о моих планах на будущее.</span>
+      <span class="sentence" data-index="30">Спасибо за внимание!</span>
+    </div>
+  </div>
+
+  <script>
+    const sentences = document.querySelectorAll('.sentence');
+    const progressFill = document.getElementById('progressFill');
+    const audios = document.querySelectorAll('audio');
+    audios.forEach(audio => { audio.playbackRate = 0.7; audio.volume = 0.25; });
+
+    const lengths = Array.from(sentences).map(s => s.textContent.trim().length);
+    const totalLen = lengths.reduce((a, b) => a + b, 0);
+    const thresholds = [];
+    let cum = 0;
+    for (const len of lengths) {
+      thresholds.push(cum / totalLen);
+      cum += len;
+    }
+
+    function getIndex(current, total) {
+      const ratio = current / total;
+      for (let i = thresholds.length - 1; i >= 0; i--) {
+        if (ratio >= thresholds[i]) return i;
+      }
+      return 0;
+    }
+
+    function updateHighlight(audio) {
+      if (!audio.duration) return;
+      const current = audio.currentTime;
+      const total = audio.duration;
+      const index = getIndex(current, total);
+      sentences.forEach((s, i) => {
+        if (i === index) { s.classList.add('active'); }
+        else { s.classList.remove('active'); }
+      });
+      progressFill.style.width = (current / total * 100) + '%';
+    }
+
+    function resetHighlight() {
+      sentences.forEach(s => s.classList.remove('active'));
+      progressFill.style.width = '100%';
+    }
+
+    audios.forEach(audio => {
+      audio.addEventListener('timeupdate', () => updateHighlight(audio));
+      audio.addEventListener('ended', resetHighlight);
+    });
+
+    sentences.forEach((s, i) => {
+      s.style.cursor = 'pointer';
+      s.addEventListener('click', () => {
+        audios.forEach(audio => {
+          if (audio.duration) {
+            audio.currentTime = audio.duration * thresholds[i];
+            audio.play();
+          }
+        });
+      });
+    });
+
+    // Speed controls
+    const speedBtns = document.querySelectorAll('.speed-btn');
+    speedBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const speed = parseFloat(btn.dataset.speed);
+        audios.forEach(audio => { audio.playbackRate = speed; });
+        speedBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
